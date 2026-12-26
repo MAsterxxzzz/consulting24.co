@@ -266,7 +266,12 @@ def assemble(slug, crumb, d, kind="landing"):
         return f'<a href="{h}"><strong>{label}</strong><span>Requirements, cost &amp; timeline</span></a>'
     related_html = '<h2>Related jurisdictions</h2><div class="related">' + "".join(_rel_anchor(h, n) for h, n in _rel) + '</div>'
     blog_extra = '' if kind == "landing" else _blog_related(slug)
-    topcta = '<div class="top-cta-row"><a href="'+WA+'" class="btn btn-primary">&#128172; Talk to an expert</a><a href="/#contact-top" class="btn btn-ghost">Free assessment</a></div>'
+    # Landing pages: WhatsApp links name the page and an enquiry form sits above the FAQ (scripts/lead_form.py)
+    from lead_form import lead_form_html, wa_href
+    wa = wa_href(slug) if kind == "landing" else WA
+    leadform = lead_form_html(slug) if kind == "landing" else ""
+    topcta = '<div class="top-cta-row"><a href="'+wa+'" class="btn btn-primary">&#128172; Talk to an expert</a><a href="#enquire" class="btn btn-ghost">Get a quote</a></div>' if kind == "landing" else \
+             '<div class="top-cta-row"><a href="'+WA+'" class="btn btn-primary">&#128172; Talk to an expert</a><a href="/#contact-top" class="btn btn-ghost">Free assessment</a></div>'
     trust = '<div class="trust-strip"><b>500+ crypto licenses obtained.</b> <span class="logos">Binance &middot; LBank &middot; Coinify &middot; MultiversX &middot; UPay &middot; Vitalum</span></div>'
     today = datetime.date.today().isoformat()
     # TL;DR answer box (LLM + featured-snippet friendly: a direct, quotable answer up top)
@@ -361,13 +366,14 @@ def assemble(slug, crumb, d, kind="landing"):
 {topcta}
 {trust}
 {sections}
+{leadform}
 {faqs_html}
 {auth_html}
 {_sources_block(slug)}
 {related_html}
 {ADVISOR}
   <div class="cta-card"><h2>Talk to a crypto-licensing expert</h2><p>500+ licenses across Estonia, Lithuania, Panama and beyond. Tell us your model and we'll map the right route, honestly.</p>
-  <a href="{WA}" class="btn btn-primary">&#128172; Talk to an expert</a><a href="/#contact-top" class="btn btn-ghost">Free consultation</a></div>
+  <a href="{wa}" class="btn btn-primary">&#128172; Talk to an expert</a><a href="/#contact-top" class="btn btn-ghost">Free consultation</a></div>
   <p style="color:var(--muted);font-size:.85rem;margin-top:24px">General guidance, not legal advice. Rules and fees evolve, and we confirm current requirements for your case.</p>
 </article>
 {link_hub(slug) if kind=="landing" else blog_extra}

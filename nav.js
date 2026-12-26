@@ -71,3 +71,18 @@
   js.id = 'c24c-js'; js.src = '/chat.js'; js.async = true;
   document.head.appendChild(js);
 })();
+
+/* After a formsubmit.co redirect back with ?sent=1: confirm the enquiry where the person lands. */
+(function () {
+  if (!/[?&]sent=1(&|$)/.test(location.search)) return;
+  var msg = 'Thanks, your enquiry is in. We reply within 24 hours; WhatsApp is fastest if it is urgent.';
+  var box = document.createElement('div');
+  box.className = 'sent-banner'; box.setAttribute('role', 'status'); box.textContent = msg;
+  // Show it where the person lands: right under the page title (the form itself sits far down the page).
+  var h1 = document.querySelector('article h1, main h1, h1');
+  var grid = document.querySelector('.lead-form-grid');
+  if (h1 && h1.parentNode) { h1.parentNode.insertBefore(box, h1.nextSibling); }
+  else if (grid) { grid.insertBefore(box, grid.firstChild); }
+  else { return; }
+  window.scrollTo(0, 0);
+})();
